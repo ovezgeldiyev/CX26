@@ -1,0 +1,113 @@
+@use "../1-main/mixin.scss" as *;
+@use "../1-main/variables.scss" as *;
+.footer {
+  background: $blue;
+  padding: 100px 0 94px;
+  position: relative;
+  &__shape {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 306px;
+    display: flex;
+    pointer-events: none;
+    img {
+      width: 100%;
+    }
+  }
+  &__inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    max-width: 1250px;
+    margin: 0 auto;
+    &-form {
+      max-width: 500px;
+      width: calc(50% - 15px);
+      .title3 {
+        margin-bottom: 8px;
+        color: $indigo;
+      }
+    }
+    &-row {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0 -10px 15px;
+    }
+    &-info {
+      padding: 14px 0;
+      width: calc(50% - 15px);
+      max-width: 550px;
+      .title6 {
+        color: $indigo;
+      }
+    }
+    .input {
+      width: calc(50% - 20px);
+      margin: 10px;
+    }
+    .social {
+      margin-bottom: 10px;
+    }
+  }
+}
+// 930px
+@include md-lg {
+  .footer {
+    padding: 100px 0 100px;
+    &__shape {
+      width: 290px;
+    }
+    &__inner {
+      flex-direction: column;
+      align-items: flex-start;
+      &-form {
+        width: 100%;
+        margin-bottom: 64px;
+      }
+      &-info {
+        width: 100%;
+        max-width: unset;
+        padding: 0;
+      }
+      .title3 {
+        font-weight: 300;
+        font-size: 36px;
+        line-height: 140%;
+        letter-spacing: 3px;
+      }
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .footer {
+    padding: 64px 0 60px;
+    &__shape {
+      display: none;
+    }
+    &__inner {
+      &-row {
+        flex-direction: column;
+        margin: 0 0 16px 0;
+      }
+      .input {
+        width: 85%;
+        margin: 0 0 16px 0;
+        &:last-child {
+          margin: 0;
+        }
+      }
+      .title3 {
+        font-weight: 300;
+        font-size: 36px;
+        line-height: 140%;
+        letter-spacing: 3px;
+        margin-bottom: 18px;
+      }
+      .social {
+        margin-bottom: 16px;
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+@use "../1-main/mixin.scss" as *;
+@use "../1-main/variables.scss" as *;
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  .auto__container {
+    max-width: 1525px;
+    width: 100%;
+  }
+  &.sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: unset;
+    animation-name: sticky;
+    animation-duration: 0.4s;
+    padding: 36px 0;
+    justify-content: flex-start;
+    background: linear-gradient(
+      180deg,
+      #ffffff 2.65%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 247px;
+  img {
+    width: 100%;
+  }
+}
+// 1380px
+@include xxxlg-xxxxlg {
+  .header {
+    &.sticky {
+      padding: 26px 0;
+    }
+  }
+}
+// 750px
+@include sm-md {
+  .header {
+    height: 190px;
+    &__inner {
+      & > .button {
+        display: none;
+      }
+    }
+  }
+  .logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 198px;
+  }
+}
+// 540px
+@include xsm-sm {
+  .logo {
+    left: unset;
+    right: 30px;
+    transform: translate(0, -50%);
+  }
+}
+@keyframes sticky {
+  0% {
+    top: -60px;
+    opacity: 0;
+  }
+  100% {
+    top: 0;
+    opacity: 1;
+  }
+}
